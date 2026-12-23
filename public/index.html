@@ -2,16 +2,225 @@
 <html lang="ja">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>My Portfolio</title>
-  <link rel="stylesheet" href="css/style.css">
-  <script src="js/main.js" defer></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SHIRO HAMAMOTO | Copywriter's Portfolio</title>
+  <meta name="description" content="コピーライター・浜本史朗のポートフォリオサイト。">
+
+  <link rel="icon" href="images/rogo.svg" type="image/svg+xml">
+  <!-- ローディング表示の判定（描画前に実行）。true にすると、同じタブでは初回のみ表示（公開時の想定）。確認中は false で毎回表示 -->
+  <script>
+    (function () {
+      var ONCE_PER_SESSION = false;
+      try {
+        // index.html?loading=force で開くと、確認用に必ず表示する
+        var force = /[?&]loading=force/.test(location.search);
+        if (!force && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        if (!force && ONCE_PER_SESSION) {
+          if (sessionStorage.getItem('loadingShown')) return;
+          sessionStorage.setItem('loadingShown', '1');
+        }
+        document.documentElement.classList.add('is-loading');
+        // 保険：何かの理由で main.js が動かなくても、12秒後には必ずローディングを外す
+        setTimeout(function () { document.documentElement.classList.remove('is-loading'); }, 12000);
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="preload" as="image" href="images/loading-1.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@500;700&family=Zen+Kaku+Gothic+New:wght@300;400&family=Noto+Serif+JP:wght@200&display=swap" rel="stylesheet">
+  <!-- フェードアップ用の外部ライブラリ AOS（CDN: jsDelivr、バージョン固定） -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css">
+  <link rel="stylesheet" href="style.css">
+  <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js" defer></script>
+  <script src="main.js" defer></script>
 </head>
 <body>
-  <main class="container">
-    <h1>My Portfolio</h1>
-    <p>Cloudflare Workers 公開確認用のサンプルページです。</p>
-    <p id="js-status">JavaScript の動作を確認しています。</p>
-  </main>
+
+<!-- ===== Loading ===== -->
+<div class="loading" id="loading" role="status" aria-label="読み込み中">
+  <!-- 7枚の写真：loading-1.jpg 〜 loading-7.jpg を順番に重ねて動かす -->
+  <div class="loading-photos" aria-hidden="true">
+    <img src="images/loading-1.jpg" alt="">
+    <img src="images/loading-2.jpg" alt="">
+    <img src="images/loading-3.jpg" alt="">
+    <img src="images/loading-4.jpg" alt="">
+    <img src="images/loading-5.jpg" alt="">
+    <img src="images/loading-6.jpg" alt="">
+    <img src="images/loading-7.jpg" alt="">
+  </div>
+  <div class="loading-white" aria-hidden="true"></div>
+  <p class="loading-text" lang="ja">響く。広がる。</p>
+</div>
+
+<!-- ===== Header（sticky） ===== -->
+<header class="site-header">
+  <a class="site-logo" href="#top" aria-label="トップへ戻る">
+    <!-- ロゴ画像：差し替える場合は src を変更 -->
+    <img src="images/rogo.svg" alt="ロゴ">
+  </a>
+  <nav class="global-nav" aria-label="メインナビゲーション">
+    <a class="nav-circle" href="#top">Top</a>
+    <a class="nav-circle" href="#works">Works</a>
+    <a class="nav-circle" href="#about">About</a>
+  </nav>
+</header>
+
+<main id="top">
+
+  <!-- ===== Hero ===== -->
+  <section class="hero">
+    <div class="inner">
+      <h1 class="hero-name" data-aos="fade-up"><span class="initial">S</span>HIRO HAMAMOTO</h1>
+      <p class="hero-lead" data-aos="fade-up" data-aos-delay="150">This is a copywriter’s portfolio.</p>
+      <div class="hero-visual" data-aos="fade-up" data-aos-delay="300">
+        <!-- メイン画像：src を差し替え -->
+        <img src="images/top_bokasi.png" alt="メイン画像">
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Works ===== -->
+  <section class="works" id="works">
+    <div class="inner">
+      <h2 class="section-title" data-aos="fade-up">
+        Wor<span class="initial">k</span>s
+        <svg class="scribble" viewBox="0 0 200 14" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M2 9 C 30 2, 55 13, 85 7 S 140 3, 168 9 S 192 8, 198 6"/>
+        </svg>
+        <svg class="pen-icon" viewBox="0 0 32 32" aria-hidden="true">
+          <g transform="translate(3 29) rotate(45)">
+            <path d="M0 0 L-3.4 -9.5 Q0 -11.5 3.4 -9.5 Z"/>
+            <path class="pen-detail" d="M0 -1.6 V-8"/>
+            <circle class="pen-dot" cx="0" cy="-9" r="0.9"/>
+            <rect x="-3.6" y="-15" width="7.2" height="5.8" rx="1"/>
+            <rect x="-4" y="-35" width="8" height="20.5" rx="3.5"/>
+            <path class="pen-detail" d="M-4 -30.5 H4"/>
+            <path class="pen-detail" d="M2.2 -33.5 V-23.5"/>
+          </g>
+        </svg>
+      </h2>
+
+      <ul class="works-list">
+        <li data-aos="fade-up">
+          <a class="works-item" href="planning.html">
+            <span class="works-circle">
+              <!-- 丸窓の画像：src を差し替え -->
+              <img src="images/top_planning.png" alt="Planning &amp; Writing のイメージ">
+            </span>
+            <span class="works-label">Planning &amp; Writing</span>
+          </a>
+        </li>
+        <li data-aos="fade-up" data-aos-delay="150">
+          <a class="works-item" href="interviewing.html">
+            <span class="works-circle">
+              <img src="images/top_interviewing.jpg" alt="Interviewing &amp; Writing のイメージ">
+            </span>
+            <span class="works-label">Interviewing &amp; Writing</span>
+          </a>
+        </li>
+        <li data-aos="fade-up" data-aos-delay="300">
+          <a class="works-item" href="storytelling.html">
+            <span class="works-circle">
+              <img src="images/top_storytelling.png" alt="Storytelling &amp; Writing のイメージ">
+            </span>
+            <span class="works-label">Storytelling &amp; Writing</span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ===== About ===== -->
+  <section class="about" id="about">
+    <div class="inner">
+      <h2 class="section-title" data-aos="fade-up">
+        A<span class="initial">b</span>out
+        <svg class="scribble" viewBox="0 0 200 14" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M2 8 C 28 13, 60 2, 92 8 S 150 12, 176 5 S 194 7, 198 6"/>
+        </svg>
+        <svg class="pen-icon" viewBox="0 0 32 32" aria-hidden="true">
+          <g transform="translate(3 29) rotate(45)">
+            <path d="M0 0 L-3.4 -9.5 Q0 -11.5 3.4 -9.5 Z"/>
+            <path class="pen-detail" d="M0 -1.6 V-8"/>
+            <circle class="pen-dot" cx="0" cy="-9" r="0.9"/>
+            <rect x="-3.6" y="-15" width="7.2" height="5.8" rx="1"/>
+            <rect x="-4" y="-35" width="8" height="20.5" rx="3.5"/>
+            <path class="pen-detail" d="M-4 -30.5 H4"/>
+            <path class="pen-detail" d="M2.2 -33.5 V-23.5"/>
+          </g>
+        </svg>
+      </h2>
+
+      <div class="about-body">
+        <div class="about-names" data-aos="fade-up">
+          <p class="about-name-en"><span class="initial">S</span>HIRO HAMAMOTO</p>
+          <p class="about-name-ja">浜本 史朗</p>
+        </div>
+
+        <dl class="about-list">
+          <div class="about-block" data-aos="fade-up">
+            <dt>Profile<span>-ぼくのこと-</span></dt>
+            <dd>
+              <p>大阪生まれのコピーライター。大阪デザイナー専門学校を卒業後、新卒で有限会社ノア企画へ入社。その後、株式会社日本クレストへ転職し、雑誌編集業務を体験（のちに編集長へ昇進）。その後、クリエイトキューブやノーザンライツ、CS関西、ケセラセラ等、出版社・ハウスエージェンシー・制作会社・広告代理店等で多くのクリエイティブ案件に携わってきました。</p>
+            </dd>
+          </div>
+
+          <div class="about-block" data-aos="fade-up">
+            <dt>Core Competencies<span>-ぼくにできること-</span></dt>
+            <dd>
+              <ul class="competencies">
+                <li><strong>Planning</strong>案件の上流域からの企画立案、要件定義、本質的な目的とターゲットを意識した言語化</li>
+                <li><strong>Copywriting</strong>あらゆる販促物のコピーライティング、インタビュー及びヒアリングからの記事執筆</li>
+                <li><strong>Storytelling</strong>ショートMV、プロモーションMVなどのストーリー及びシナリオ作成、ナレーション原稿作成</li>
+                <li><strong>Narrative Design</strong>ブランドやプロジェクトが持つ背景・文脈を抽出し、受け手が共感・体験できる一貫した物語の設計</li>
+              </ul>
+            </dd>
+          </div>
+
+          <div class="about-block" data-aos="fade-up">
+            <dt>Primary Tools<span>-それなりに使えるもの-</span></dt>
+            <dd>Microsoft Office / Google Docs / Illustrator / Figma / Premiere</dd>
+          </div>
+
+          <div class="about-block" data-aos="fade-up">
+            <dt>Secondary Tools<span>-少し使えるもの-</span></dt>
+            <dd>Photoshop / WordPress / HTML / CSS / JavaScript</dd>
+          </div>
+
+          <div class="about-block" data-aos="fade-up">
+            <dt>AI Tools<span>-頼れる相棒-</span></dt>
+            <dd>ChatGPT / Claude / Gemini / Google Flow / NotebookLM / Obsidian</dd>
+          </div>
+
+          <div class="about-block" data-aos="fade-up">
+            <dt>Interests<span>-オフの過ごし方-</span></dt>
+            <dd>読書 / 映画鑑賞 / 執筆活動 / グルメ名店巡り / 街歩き / 飼っている犬とたわむれる（白柴・メス）</dd>
+          </div>
+        </dl>
+
+        <div class="about-photo" data-aos="fade-up">
+          <!-- 人物画像：src を差し替え -->
+          <img src="images/sprue.png" alt="浜本史朗の写真">
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- ===== Footer ===== -->
+<footer class="site-footer">
+  <div class="inner footer-inner">
+    <nav class="footer-nav" aria-label="フッターナビゲーション" data-aos="fade-up">
+      <a href="#top">Top</a>
+      <a href="#works">Works</a>
+      <a href="#about">About</a>
+    </nav>
+    <!-- メールアドレスは差し替えてください -->
+    <a class="contact-button" href="mailto:example@example.com" data-aos="fade-up">Contact</a>
+  </div>
+</footer>
+
 </body>
 </html>
