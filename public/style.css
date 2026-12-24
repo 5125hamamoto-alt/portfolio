@@ -1,0 +1,950 @@
+/* ==========================================================
+   SHIRO HAMAMOTO Portfolio — Top page
+   Breakpoint: 787px（それ以下がスマホ表示）
+   ========================================================== */
+
+/* ---------- Design tokens ---------- */
+:root {
+  --bg: #f7f7f7;
+  --bg-alt: #ffffff;
+  --accent: #0848dd;
+  --text: #2b2b2b;
+  --text-sub: #666666;
+  --line: #d9d9d9;
+
+  --font-mincho: "Shippori Mincho", "Yu Mincho", "Hiragino Mincho ProN", serif;
+  --font-gothic: "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", sans-serif;
+
+  --header-h: 96px;
+  --inner-w: 1080px;
+}
+
+/* ---------- Reset / base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--header-h); /* sticky ヘッダーに隠れないように */
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-gothic);
+  font-weight: 300;
+  font-size: 15px;
+  line-height: 1.9;
+  letter-spacing: 0.04em;
+  -webkit-font-smoothing: antialiased;
+}
+
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; text-decoration: none; }
+ul, dl, dd, p, h1, h2 { margin: 0; padding: 0; }
+ul { list-style: none; }
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.inner {
+  width: min(100% - 80px, var(--inner-w));
+  margin-inline: auto;
+}
+
+/* ---------- Header (sticky) ---------- */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: var(--header-h);
+  padding: 0 40px;
+  background: rgba(247, 247, 247, 0.92);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+}
+
+.site-logo img {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.global-nav {
+  display: flex;
+  gap: 14px;
+}
+
+.nav-circle {
+  display: grid;
+  place-items: center;
+  width: 68px;
+  height: 68px;
+  border: 1px solid var(--accent);
+  border-radius: 50%;
+  color: var(--accent);
+  font-size: 13px;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  line-height: 1;
+  transition: background-color 0.25s, color 0.25s;
+}
+
+.nav-circle:hover,
+.nav-circle[aria-current="true"] {
+  background: var(--accent);
+  color: #fff;
+
+}
+
+/* ---------- Hero ---------- */
+.hero {
+  padding: 56px 0 96px;
+}
+
+.hero-name {
+  font-family: var(--font-mincho);
+  font-weight: 700;
+  font-size: clamp(34px, 5.6vw, 64px);
+  line-height: 1.2;
+  letter-spacing: 0.06em;
+}
+
+.hero-lead {
+  margin-top: 10px;
+  color: var(--text-sub);
+  font-size: 22px;
+}
+
+.hero-visual {
+  width: min(100%, 860px);
+  margin: 48px auto 0;
+  aspect-ratio: 15 / 8;
+  background: var(--bg-alt);
+  overflow: hidden;
+}
+
+.hero-visual img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+
+
+
+/* 名前の頭文字（S）を青に */
+.initial { color: var(--accent); }
+
+/* ---------- Section title（明朝 + 手書き風アンダーライン） ---------- */
+.section-title {
+  position: relative;
+  width: fit-content;
+  margin: 0 auto;
+  padding-bottom: 20px;
+  font-family: var(--font-mincho);
+  font-weight: 500;
+  font-size: clamp(34px, 4.4vw, 48px);
+  line-height: 1.3;
+  letter-spacing: 0.08em;
+  text-align: center;
+}
+
+.scribble {
+  position: absolute;
+  left: -6%;
+  bottom: 0;
+  width: 112%;
+  height: 14px;
+  overflow: visible;
+}
+
+.scribble path {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+/* JS が有効なときだけ、スクロールで線が描かれる */
+.scribble.will-draw path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+.scribble.is-drawn path {
+  stroke-dashoffset: 0;
+  transition: stroke-dashoffset 1s ease-out;
+}
+
+/* 線の終点に置く万年筆。線が描き終わったあとに現れる */
+.pen-icon {
+  position: absolute;
+  left: calc(104.9% - 3px);   /* 線の終点（svg幅112%・左-6%・終点x=99%）にペン先を合わせる */
+  bottom: 5px;                /* 線の終点の高さ(8px) − ペン先の余白(3px) */
+  width: 32px;
+  height: 32px;
+  overflow: visible;
+  fill: var(--accent);
+  pointer-events: none;
+}
+
+.pen-icon .pen-detail {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 0.8;
+  stroke-linecap: round;
+}
+
+.pen-icon .pen-dot { fill: #fff; }
+
+.scribble.will-draw ~ .pen-icon { opacity: 0; }
+.scribble.is-drawn ~ .pen-icon {
+  opacity: 1;
+  transition: opacity 0.3s ease 0.9s;
+}
+
+/* ---------- Works ---------- */
+.works {
+  padding: 96px 0 112px;
+  background: var(--bg-alt);
+}
+
+.works-list {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 48px;
+  margin-top: 72px;
+}
+
+.works-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 28px;
+}
+
+.works-circle {
+  display: block;
+  width: min(100%, 300px);
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+  background: var(--line);
+  overflow: hidden;
+}
+
+.works-circle img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s ease;
+}
+
+.works-item:hover .works-circle img,
+.works-item:focus-visible .works-circle img {
+  transform: scale(1.3);
+}
+
+.works-label {
+  font-family: var(--font-mincho);
+  font-weight: 500;
+  font-size: 20px;
+  letter-spacing: 0.06em;
+  text-align: center;
+  transition: color 0.25s;
+}
+
+.works-item:hover .works-label,
+.works-item:focus-visible .works-label {
+  color: var(--accent);
+}
+
+/* ---------- About ---------- */
+.about {
+  padding: 96px 0 112px;
+}
+
+.about-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(240px, 38%, 440px);
+  grid-template-rows: auto 1fr;
+  column-gap: 56px;
+  margin-top: 64px;
+}
+
+/* 1行目：名前 / 2行目：Profile 以降のテキストと人物画像（上辺をそろえる） */
+.about-names {
+  grid-column: 1;
+  grid-row: 1;
+  margin-bottom: 36px;
+}
+
+.about-name-en {
+  font-family: var(--font-mincho);
+  font-weight: 500;
+  font-size: 28px;
+  letter-spacing: 0.08em;
+  line-height: 1.4;
+}
+
+.about-name-ja {
+  margin-top: 2px;
+  color: var(--text-sub);
+  font-size: 16px;
+}
+
+.about-list {
+  grid-column: 1;
+  grid-row: 2;
+}
+
+.about-block + .about-block { margin-top: 30px; }
+
+.about-block dt {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 4px 14px;
+  margin-bottom: 6px;
+  color: var(--accent);
+  font-weight: 400;
+  font-size: 18px;
+}
+
+.about-block dt span {
+  color: var(--text-sub);
+  font-size: 13px;
+}
+
+.about-block dd {
+  font-size: 14px;
+  line-height: 1.95;
+}
+
+.competencies li {
+  display: grid;
+  grid-template-columns: 9.5em 1fr;
+  gap: 0 12px;
+}
+
+.competencies li + li { margin-top: 4px; }
+
+.competencies strong {
+  font-weight: 400;
+  color: var(--text);
+}
+
+.about-photo {
+  grid-column: 2;
+  grid-row: 2;
+  align-self: start;
+  margin-top: 0.4em;          /* 「Profile」の文字の上端に見た目をそろえる微調整（不要なら0に） */
+  aspect-ratio: 3 / 4.5;      /* 縦横比は従来のまま */
+  background: var(--bg-alt);
+  overflow: hidden;
+}
+
+.about-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ---------- Footer ---------- */
+.site-footer {
+  padding: 56px 0 64px;
+  background: var(--bg-alt);
+  border-top: 1px solid var(--line);
+}
+
+.footer-inner {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 32px;
+}
+
+.footer-nav {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  font-family: var(--font-mincho);
+  font-size: 18px;
+  line-height: 1.7;
+}
+
+.footer-nav a { transition: color 0.25s; }
+.footer-nav a:hover { color: var(--accent); }
+
+.contact-button {
+  display: inline-block;
+  min-width: 220px;
+  padding: 12px 32px;
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  font-family: var(--font-mincho);
+  font-size: 20px;
+  letter-spacing: 0.1em;
+  text-align: center;
+  transition: background-color 0.25s, color 0.25s;
+}
+
+.contact-button:hover {
+  background: var(--accent);
+  color: #fff;
+}
+
+/* ==========================================================
+   Responsive（〜787px）
+   ========================================================== */
+@media (max-width: 787px) {
+  :root { --header-h: 68px; }
+
+  body { font-size: 14px; }
+
+  .inner { width: calc(100% - 40px); }
+
+  .site-header { padding: 0 16px; }
+
+  .site-logo img { width: 44px; height: 44px; }
+
+  .global-nav { gap: 8px; }
+
+  .nav-circle {
+    width: 48px;
+    height: 48px;
+    font-size: 11px;
+  }
+
+  .hero { padding: 32px 0 56px; }
+  .hero-visual { margin-top: 28px; }
+
+  .works { padding: 64px 0 72px; }
+
+  .works-list {
+    grid-template-columns: 1fr;
+    gap: 48px;
+    margin-top: 48px;
+  }
+
+  .works-circle { width: min(72vw, 260px); }
+  .works-label { font-size: 18px; }
+
+  .about { padding: 64px 0 72px; }
+
+  .about-body {
+    grid-template-columns: 1fr;
+    grid-template-rows: none;
+    row-gap: 0;
+    margin-top: 40px;
+  }
+
+  .about-names,
+  .about-list,
+  .about-photo {
+    grid-column: 1;
+    grid-row: auto;
+  }
+
+  .about-photo {
+    order: -1;
+    width: min(70%, 280px);
+    margin: 0 auto 40px;
+  }
+
+  .pen-icon {
+    width: 24px;
+    height: 24px;
+    left: calc(104.9% - 2px);
+    bottom: 6px;
+  }
+
+  .competencies li {
+    grid-template-columns: 1fr;
+    margin-bottom: 8px;
+  }
+
+  .site-footer { padding: 40px 0 48px; }
+
+  .footer-inner {
+    grid-template-columns: 1fr;
+    justify-items: center;
+    gap: 32px;
+  }
+
+  .footer-nav {
+    flex-direction: row;
+    gap: 24px;
+  }
+
+  .contact-button { width: min(100%, 280px); }
+}
+
+/* ---------- 動きを減らす設定の尊重 ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .scribble.will-draw path { stroke-dasharray: none; stroke-dashoffset: 0; }
+  * { transition: none !important; }
+}
+
+/* ==========================================================
+   下層ページ（Planning / Interviewing / Storytelling）
+   ========================================================== */
+.sub-page {
+  padding: 72px 0 120px;
+}
+
+.sub-inner {
+  max-width: 960px;
+}
+
+.work-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 64px 72px;
+  margin-top: 72px;
+}
+
+.work-card {
+  height: 100%;
+  background: var(--bg-alt);
+}
+
+.work-card-image {
+  display: block;
+  aspect-ratio: 1 / 1;
+  background: var(--line);
+  overflow: hidden;
+}
+
+.work-card-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.work-card-body {
+  padding: 22px 26px 30px;
+}
+
+.work-tag {
+  display: inline-block;
+  padding: 2px 14px;
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.7;
+}
+
+.work-title {
+  margin-top: 12px;
+  font-family: var(--font-mincho);
+  font-weight: 500;
+  font-size: 18px;
+  line-height: 1.6;
+  letter-spacing: 0.05em;
+}
+
+.work-meta {
+  margin-top: 4px;
+  color: var(--text-sub);
+  font-size: 13px;
+  line-height: 1.8;
+}
+
+@media (max-width: 787px) {
+  .sub-page { padding: 40px 0 72px; }
+
+  .work-grid {
+    grid-template-columns: 1fr;
+    gap: 40px;
+    margin-top: 48px;
+  }
+
+  .work-card-body { padding: 18px 20px 24px; }
+  .work-title { font-size: 16px; }
+}
+
+/* ==========================================================
+   下層ページのグローバルナビ（Planning / Interviewing / Storytelling）
+   丸の大きさはトップページに揃える
+   ========================================================== */
+/* 丸の大きさ・間隔はトップページと同じ（68px / 14px）。
+   Interviewing・Storytelling は英単語が長いため、文字だけ小さくして丸に収める */
+.global-nav--works .nav-circle {
+  font-size: 11px;
+  letter-spacing: 0;
+}
+
+@media (max-width: 787px) {
+  /* スマホ：トップの48pxでは長い単語が読めないため、58pxにしている */
+  .global-nav--works .nav-circle {
+    width: 58px;
+    height: 58px;
+    font-size: 9.5px;
+  }
+}
+
+/* ==========================================================
+   Loading（トップページ）
+   html.is-loading は index.html の <head> 内スクリプトが付与する
+   動き（写真の切り替え→ホワイトアウト→文字→ホワイトアウト）は main.js が制御
+   ========================================================== */
+.loading {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: #fff;
+  opacity: 1;
+  transition: opacity 0.6s ease;
+}
+
+html.is-loading { overflow: hidden; }
+html.is-loading .loading { display: block; }
+
+.loading.is-leaving {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* 写真：重ねて置き、2枚目以降は透明から始める */
+.loading-photos { position: absolute; inset: 0; }
+
+.loading-photos img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;          /* 横長の画面：全面に表示 */
+  object-position: 38% 50%;   /* ペン先が見える位置を優先 */
+}
+
+.loading-photos img:not(:first-child) { opacity: 0; }
+
+/* 縦長の画面（スマホなど）：写真全体を横幅いっぱいに収める */
+@media (max-aspect-ratio: 1/1) {
+  .loading-photos img {
+    inset: auto 0;
+    top: 50%;
+    height: auto;
+    transform: translateY(-50%);
+  }
+}
+
+/* ホワイトアウト用の白い幕 */
+.loading-white {
+  position: absolute;
+  inset: 0;
+  background: #fff;
+  opacity: 0;
+}
+
+/* 文字：細い明朝体 */
+.loading-text {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  margin: 0;
+  padding-left: 0.22em;       /* 字間ぶんの右の余白を打ち消して中央に */
+  color: var(--accent);
+  font-family: "Noto Serif JP", "Shippori Mincho", "Yu Mincho", "Hiragino Mincho ProN", serif;
+  font-weight: 200;
+  font-size: clamp(22px, 3.4vw, 46px);
+  letter-spacing: 0.22em;
+  line-height: 1;
+  opacity: 0;
+}
+
+/* ==========================================================
+   PC・スマホのモックアップ（planning.html 案件01）
+   枠画像 mockup-frame.png（画面部分が透明）の下に、画面用の画像を重ねる
+   位置は枠画像(960×546)に対する％。枠を差し替える場合はここを調整
+   ========================================================== */
+.work-card-image--mockup {
+  display: grid;
+  place-items: center;
+  background: #f7f7f7;        /* モックアップ画像の背景色と同じ */
+}
+
+.mockup {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 960 / 546;
+}
+
+.mockup > img,
+.mockup-sp {
+  position: absolute;
+}
+
+/* PCの画面 */
+.work-card-image--mockup .mockup-pc {
+  left: 22.5%;
+  top: 10.99%;
+  width: 56.67%;
+  height: 62.45%;
+  object-fit: cover;
+  object-position: 0 0;       /* 左上のロゴが切れないよう、右側を切る */
+}
+
+/* スマホの画面：見出しが収まるよう拡大し、上下は暗色に溶かす */
+.mockup-sp {
+  left: 74.17%;
+  top: 39.38%;
+  width: 14.17%;
+  height: 54.03%;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: #070708;
+}
+
+.mockup-sp img {
+  flex: none;
+  width: 218%;
+  max-width: none;
+  height: auto;
+  -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 18%, #000 82%, transparent 100%);
+  mask-image: linear-gradient(to bottom, transparent 0, #000 18%, #000 82%, transparent 100%);
+}
+
+/* 枠（一番上） */
+.mockup-frame {
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* スマホ画面に縦長の画像を入れる場合（ダミー画像・スマホ用に撮った画像など） */
+.mockup-sp--portrait img {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+
+/* 誌面などの写真をそのまま表示（正方形の枠に、見開きの左右が切れない位置で収める） */
+.work-card-image--photo img {
+  object-position: 54% 50%;
+}
+
+/* ==========================================================
+   フェードアップ（外部ライブラリ AOS の調整）
+   AOS 本体の CSS は各ページの <head> で CDN から読み込んでいる。
+   このファイルは AOS の CSS より後に読み込まれるので、ここで上書きできる
+   ========================================================== */
+
+/* 上がる距離を小さく（AOS の初期値は100px → 28px） */
+[data-aos="fade-up"] {
+  transform: translate3d(0, 28px, 0);
+}
+
+/* Contact ボタン：AOS が transition を上書きするため、ホバーの色変化は元の速さに戻す */
+body .contact-button[data-aos] {
+  transition-property: opacity, transform, background-color, color;
+  transition-duration: 1000ms, 1000ms, 0.25s, 0.25s;
+}
+
+/* CDN に接続できず AOS が動かなかった場合は、要素が隠れたままにならないよう表示する */
+html.aos-failed [data-aos] {
+  opacity: 1 !important;
+  transform: none !important;
+  transition: none !important;
+}
+
+/* ==========================================================
+   一覧ページ：案件画像のホバー（index.html の Works と同じズーム）
+   画像の枠は詳細ページへのリンク
+   ========================================================== */
+a.work-card-image:not(.work-card-image--mockup) img {
+  transition: transform 0.6s ease;
+}
+
+a.work-card-image:not(.work-card-image--mockup):hover img,
+a.work-card-image:not(.work-card-image--mockup):focus-visible img {
+  transform: scale(1.3);
+}
+
+/* モックアップ（PC・スマホ）の案件は、モックアップ全体をズーム */
+a.work-card-image--mockup .mockup {
+  transition: transform 0.6s ease;
+}
+
+a.work-card-image--mockup:hover .mockup,
+a.work-card-image--mockup:focus-visible .mockup {
+  transform: scale(1.3);
+}
+
+/* ==========================================================
+   詳細ページ（planning-01.html など）
+   ========================================================== */
+.detail-page { padding-bottom: 0; }
+
+/* 長いプロジェクト名でも、手書き線とペンがはみ出さないように */
+.section-title--detail {
+  max-width: calc(100% - 56px);
+  font-size: clamp(24px, 3.1vw, 38px);
+  line-height: 1.6;
+}
+
+/* 画像1（メイン） */
+.detail-hero {
+  width: min(100%, 860px);
+  height: 500px;
+  margin: 56px auto 0;
+  background: var(--line);
+  overflow: scroll;
+}
+
+.detail-hero img {
+  width: 100%;
+}
+
+/* 情報テーブル */
+.detail-table {
+  width: min(100%, 974px);
+  margin: 64px auto 0;
+  border-top: 1px solid var(--line);
+}
+
+.detail-row {
+  display: grid;
+  grid-template-columns: 340px minmax(0, 1fr);
+  gap: 0 24px;
+  padding: 26px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.detail-row dt {
+  font-family: var(--font-mincho);
+  font-weight: 500;
+  font-size: 16px;
+  letter-spacing: 0.06em;
+  line-height: 1.9;
+}
+
+.detail-row dd {
+  font-size: 14.5px;
+  line-height: 2;
+}
+
+/* 企画・表現の意図 + 画像2 */
+.detail-intent {
+  margin-top: 88px;
+  padding: 80px 0;
+  background: #ececec;        /* ワイヤーフレームのグレーの帯 */
+}
+
+.detail-intent-inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(260px, 42%, 456px);
+  gap: 64px;
+  align-items: start;
+}
+
+.detail-intent-title {
+  margin-bottom: 20px;
+  font-family: var(--font-mincho);
+  font-weight: 500;
+  font-size: 22px;
+  letter-spacing: 0.08em;
+  line-height: 1.5;
+}
+
+.detail-intent-text p {
+  font-size: 14.5px;
+  line-height: 2.05;
+}
+
+.detail-intent-image {
+  aspect-ratio: 4 / 3;
+  background: #fff;           /* ワイヤーフレームの白い画像枠 */
+  overflow: hidden;
+}
+
+.detail-intent-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* 前後の案件・一覧へ戻る */
+.detail-pager {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 24px;
+  padding-top: 88px;
+  padding-bottom: 112px;
+}
+
+.pager-link {
+  color: var(--text-sub);
+  font-size: 14px;
+  transition: color 0.25s;
+}
+
+a.pager-link:hover { color: var(--accent); }
+.pager-next { text-align: right; }
+
+.pager-back {
+  display: inline-block;
+  padding: 14px 36px;
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  font-family: var(--font-mincho);
+  font-size: 16px;
+  letter-spacing: 0.06em;
+  text-align: center;
+  transition: background-color 0.25s, color 0.25s;
+}
+
+.pager-back:hover {
+  background: var(--accent);
+  color: #fff;
+}
+
+@media (max-width: 787px) {
+  .section-title--detail { max-width: calc(100% - 40px); }
+
+  .detail-hero { margin-top: 40px; }
+  .detail-table { margin-top: 48px; }
+
+  .detail-row {
+    grid-template-columns: 1fr;
+    gap: 4px;
+    padding: 20px 0;
+  }
+
+  .detail-intent { margin-top: 64px; padding: 56px 0; }
+
+  .detail-intent-inner {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .detail-pager {
+    grid-template-columns: 1fr 1fr;
+    gap: 20px 12px;
+    padding-top: 56px;
+    padding-bottom: 72px;
+  }
+
+  .pager-back { grid-column: 1 / -1; order: -1; }
+}
